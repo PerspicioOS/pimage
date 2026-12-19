@@ -1,0 +1,16 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Iris
+Source: https://github.com/PerspicioOS/iris
+
+Files: *
+Copyright: 2026 Perspicio OS
+License: GPL-3+
+
+License: GPL-3+
+ Este programa é software livre: você pode redistribuí-lo e/ou modificá-lo
+ sob os termos da Licença Pública Geral GNU, conforme publicada pela Free
+ Software Foundation, na versão 3 da Licença ou (a seu critério) qualquer
+ versão posterior.
+ .
+ Na distribuição Debian, o texto completo da licença está em
+ /usr/share/common-licenses/GPL-3.

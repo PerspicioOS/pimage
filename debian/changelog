@@ -1,0 +1,10 @@
+iris (0.1.0) unstable; urgency=medium
+
+  * Primeira versão: JPEG, PNG, WebP, BMP, GIF animado, TIFF e SVG;
+    orientação EXIF; ajustar à janela e tamanho original; zoom pela roda do
+    mouse no ponto do cursor; mover a imagem ampliada; girar 90° sem alterar
+    o arquivo; navegar pela pasta em ordem natural; tela cheia; apresentação
+    de slides; painel de informações com EXIF; arrastar e soltar; abrir pela
+    linha de comando; opção para tornar o Iris o visualizador padrão.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Sat, 19 Dec 2026 15:00:00 -0300
