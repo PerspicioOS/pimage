@@ -6,8 +6,15 @@ cd "$(dirname "$0")"
 # Evita erro de "relógio" quando o zip veio de outro computador
 find . -type f -exec touch {} +
 
+# O Iris usa o Perspicio UI: o pacote qml6-module-perspicio-ui precisa estar instalado
+if ! dpkg -s qml6-module-perspicio-ui >/dev/null 2>&1; then
+    echo "Falta o Perspicio UI. Gere e instale primeiro (na pasta do perspicio-ui):"
+    echo "    ./build-deb.sh && sudo apt install ../qml6-module-perspicio-ui_*.deb"
+    exit 1
+fi
+
 sudo apt install -y build-essential debhelper dpkg-dev fakeroot cmake ninja-build pkg-config \
-    qt6-base-dev qt6-declarative-dev qt6-declarative-dev-tools libkf6windowsystem-dev
+    qt6-base-dev qt6-declarative-dev qt6-declarative-dev-tools
 
 dpkg-buildpackage -us -uc -b
 

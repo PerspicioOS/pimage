@@ -1,3 +1,21 @@
+iris (0.1.1) unstable; urgency=medium
+
+  * Migração para o Perspicio UI 0.1.0 (módulo QML "Perspicio.UI", pacote
+    qml6-module-perspicio-ui): tema, janela Liquid Glass com desfoque, barra de
+    título, botões de janela, botões, menu, confirmação, "Sobre", estado vazio
+    e aviso agora vêm da biblioteca. Aparência e comportamento iguais aos da
+    0.1.0. O Iris mantém só o que é de visualizador (abertura, formatos, EXIF,
+    pasta, zoom, rotação, tela cheia, slides, painel de informações).
+  * Licença: código original do Iris relicenciado para MIT
+    (Copyright (c) 2026 Perspicio OS), como o Fine e o Perspicio UI.
+  * Dependência: qml6-module-perspicio-ui (>= 0.1.0), (<< 0.2~). Não depende
+    mais do KF6WindowSystem (o desfoque agora é feito pela biblioteca).
+  * Herdado da biblioteca: botões acessíveis pelo teclado (Tab) e com nomes
+    para leitores de tela; animações zeradas quando o KDE está com animações
+    "Instantâneas".
+
+ -- Perspicio OS <contato@perspicio.invalid>  Sat, 19 Dec 2026 18:00:00 -0300
+
 iris (0.1.0) unstable; urgency=medium
 
   * Primeira versão: JPEG, PNG, WebP, BMP, GIF animado, TIFF e SVG;

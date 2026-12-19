@@ -1,15 +1,23 @@
-# Iris — visualizador de imagens do Perspicio OS  (v0.1.0)
+# Iris — visualizador de imagens do Perspicio OS  (v0.1.1)
 
 C++ / Qt 6 (QML). Requer Qt >= 6.7 (o Debian 13 traz 6.8).
-Mesma identidade visual e mesma arquitetura do Fine 0.1.3: os componentes de tema,
-botões, menus, janelinhas, bordas de redimensionar e o desfoque do fundo vêm do Fine.
+A aparência vem do **Perspicio UI** (`import Perspicio.UI`, pacote `qml6-module-perspicio-ui`):
+tema, janela Liquid Glass com desfoque, barra de título, botões, menu, janelinhas, estado vazio
+e aviso. O Iris guarda só o que é de visualizador de imagens.
 
-Licença: GPL-3.0-or-later (arquivo `LICENSE`).
+Licença: **MIT** (arquivo `LICENSE`). Copyright (c) 2026 Perspicio OS. Use, altere, redistribua
+e venda à vontade, inclusive em projetos com outra licença; só mantenha o aviso de créditos.
 Repositório: https://github.com/PerspicioOS/iris
 
 ## Gerar o pacote .deb (Debian 13)
+Antes, o Perspicio UI precisa estar instalado (na pasta do `perspicio-ui`):
+
+    ./build-deb.sh && sudo apt install ../qml6-module-perspicio-ui_0.1.0_amd64.deb
+
+Depois, na pasta do Iris:
+
     ./build-deb.sh
-    sudo apt install ../iris_0.1.0_amd64.deb
+    sudo apt install ../iris_0.1.1_amd64.deb
 
 O script instala o necessário para compilar, gera o pacote na pasta acima e
 corrige datas de arquivos (evita erro de relógio ao descompactar o zip).
@@ -22,19 +30,24 @@ Instalar o Iris **não** remove o Gwenview nem muda qual programa abre as imagen
         qt6-declarative-dev-tools qml6-module-qtquick qml6-module-qtquick-controls \
         qml6-module-qtquick-dialogs qml6-module-qt-labs-folderlistmodel \
         qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-templates \
-        qml6-module-qtqml-workerscript qt6-image-formats-plugins qt6-svg-plugins \
-        libkf6windowsystem-dev
+        qml6-module-qtqml-workerscript qt6-image-formats-plugins qt6-svg-plugins
+    # + o pacote qml6-module-perspicio-ui instalado (veja acima)
     cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
     cmake --build build
     ./build/iris                 # ou: ./build/iris foto.jpg   /   ./build/iris /pasta/de/fotos
 
 ## Dependências
 Para compilar: cmake (>= 3.21), ninja-build, qt6-base-dev, qt6-declarative-dev,
-qt6-declarative-dev-tools (todos >= 6.7), libkf6windowsystem-dev (desfoque do fundo).
+qt6-declarative-dev-tools (todos >= 6.7) e `qml6-module-perspicio-ui` (>= 0.1.0).
 
-Para rodar (o pacote já puxa tudo): módulos QML do Qt Quick (controls, dialogs, layouts,
-window, templates, workerscript, labs-folderlistmodel), `qt6-image-formats-plugins`
-(WebP e TIFF), `qt6-svg-plugins` (SVG). Recomendado: `xdg-utils` (para "Definir como padrão").
+Para rodar (o pacote já puxa tudo): `qml6-module-perspicio-ui` (>= 0.1.0 e < 0.2), módulos
+QML do Qt Quick (controls, dialogs, layouts, window, templates, workerscript,
+labs-folderlistmodel), `qt6-image-formats-plugins` (WebP e TIFF), `qt6-svg-plugins` (SVG).
+Recomendado: `xdg-utils` (para "Definir como padrão").
+O desfoque do fundo é feito pelo Perspicio UI; o Iris não depende mais do KF6WindowSystem.
+A Perspicio UI Gallery **não** é necessária.
+
+O Iris não depende do Fine, nem o Fine do Iris: os dois só compartilham o Perspicio UI.
 Nenhuma biblioteca extra para EXIF: a leitura é feita pelo próprio Iris.
 
 ## Tornar o Iris o visualizador padrão
@@ -61,7 +74,7 @@ Na ISO (todos os usuários novos), em /etc/skel/.config/mimeapps.list:
   arquivos padrão. No Perspicio, com o Fine como padrão, é o Fine que abre.
 - Arrastar imagens do Fine para a janela do Iris abre a imagem.
 
-## O que tem na 0.1.0
+## Funcionalidades (as mesmas desde a 0.1.0)
 **Abrir:** pelo gerenciador de arquivos, `Ctrl+O`, arrastar e soltar (arquivo ou pasta), linha de
 comando (caminho ou `file://`). Formatos: JPEG, PNG, WebP, BMP, GIF (animado), TIFF e SVG.
 Imagens sem extensão também abrem, reconhecidas pelo conteúdo.
@@ -96,6 +109,7 @@ Ctrl+O abrir · Ctrl+W fechar janela · Ctrl+Q sair · → próxima · ← anter
 \+ ampliar · − reduzir · Ctrl+0 ajustar à janela · Ctrl+1 tamanho original
 R girar à direita · Shift+R girar à esquerda · F11 tela cheia · Esc sair da tela cheia
 I informações · F5 apresentação de slides
+Tab percorre os botões da barra (Espaço ou Enter aciona), recurso do Perspicio UI
 
 ## Estrutura
     src/main.cpp          inicialização, linha de comando, limite de memória
@@ -104,23 +118,24 @@ I informações · F5 apresentação de slides
     src/exif.*            leitura do EXIF (JPEG, PNG, WebP, TIFF), com conferência de limites
     src/formats.*         extensões e tipos MIME suportados
     src/system.*          abrir pasta, definir como padrão
-    src/windowblur.*      desfoque do fundo pelo KWin (do Fine)
-    qml/Main.qml          janela, barra, atalhos, tela cheia, slides, arrastar e soltar
+    qml/Main.qml          janela (GlassWindow), barra (TitleBar), atalhos, tela cheia, slides,
+                          arrastar e soltar, menu, avisos
     qml/ImageView.qml     área da imagem: ajustar, zoom, mover, girar, camadas de resolução
-    qml/InfoPanel.qml     painel de informações
-    qml/EmptyState.qml    tela inicial e aviso de erro
+    qml/InfoPanel.qml     painel de informações (sobre um GlassPanel)
     qml/NavButton.qml     botões laterais anterior/próxima
-    qml/AboutDialog.qml   sobre o Iris
-    qml/Theme.qml, ToolbarButton, PillButton, FineMenu*, ConfirmDialog, ResizeHandles
-                          componentes do Fine (ConfirmDialog ganhou a opção `danger`)
     data/                 iris.desktop e ícones (SVG + PNG 48/64/128/256)
     debian/               empacotamento
 
+Componentes que vêm do Perspicio UI: `Theme`, `GlassWindow`, `TitleBar`, `WindowControls`,
+`ResizeHandles`, `WindowBlur`, `ToolbarButton`, `PillButton`, `GlassMenu`, `GlassMenuItem`,
+`GlassMenuSeparator`, `ConfirmDialog`, `AboutDialog`, `EmptyState`, `Toast`, `GlassPanel`,
+`Separator`. Ficam no Iris (específicos do visualizador): `ImageView`, `InfoPanel`,
+`NavButton` e o indicador de zoom da barra.
+
 ## Publicar no GitHub
-    git init
+O repositório já existe. Na pasta do projeto:
+
     git add -A
-    git commit -m "Iris 0.1.0: primeira versão"
-    git tag v0.1.0
-    git branch -M main
-    git remote add origin git@github.com:PerspicioOS/iris.git
-    git push -u origin main && git push --tags
+    git commit -m "Iris 0.1.1: Perspicio UI e licença MIT"
+    git tag v0.1.1
+    git push && git push --tags

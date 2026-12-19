@@ -13,7 +13,7 @@
 int main(int argc, char *argv[])
 {
     // QApplication (e não QGuiApplication) só para o "Abrir imagem…" usar o diálogo nativo do KDE.
-    // O visual continua todo no nosso QML.
+    // O visual continua todo no QML (Perspicio UI).
     QApplication app(argc, argv);
     app.setApplicationName("Iris");
     app.setOrganizationName("Perspicio");
@@ -43,7 +43,7 @@ int main(int argc, char *argv[])
     // Uma imagem pode usar no máximo esta memória ao ser aberta (protege contra arquivos gigantes ou forjados)
     QImageReader::setAllocationLimit(ImageInfo::kAllocationLimitMB);
 
-    // Estilo "Basic": o mais leve, e deixa o visual todo por conta do nosso QML (igual ao Fine).
+    // Estilo "Basic": o mais leve, e deixa o visual todo por conta do Perspicio UI.
     QQuickStyle::setStyle("Basic");
 
     if (QIcon::themeName().isEmpty())

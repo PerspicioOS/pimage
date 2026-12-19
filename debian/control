@@ -9,10 +9,11 @@ Build-Depends: debhelper-compat (= 13),
                qt6-base-dev (>= 6.7),
                qt6-declarative-dev (>= 6.7),
                qt6-declarative-dev-tools (>= 6.7),
-               libkf6windowsystem-dev
+               qml6-module-perspicio-ui (>= 0.1.0)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 Homepage: https://github.com/PerspicioOS/iris
+Vcs-Git: https://github.com/PerspicioOS/iris.git
 
 Package: iris
 Architecture: any
@@ -25,6 +26,8 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          qml6-module-qtquick-window,
          qml6-module-qtquick-templates,
          qml6-module-qtqml-workerscript,
+         qml6-module-perspicio-ui (>= 0.1.0),
+         qml6-module-perspicio-ui (<< 0.2~),
          qt6-image-formats-plugins,
          qt6-svg-plugins
 Recommends: xdg-utils
@@ -34,3 +37,5 @@ Description: Iris - visualizador de imagens simples e leve
  arquivo, tela cheia, apresentação de slides e informações da foto (EXIF).
  Mesmo visual do Fine: cantos arredondados, fundo translúcido e tema claro
  e escuro automático. Funciona sem internet, sem anúncios e sem rastreamento.
+ .
+ A aparência vem do Perspicio UI (qml6-module-perspicio-ui).

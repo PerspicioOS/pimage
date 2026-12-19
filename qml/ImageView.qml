@@ -1,8 +1,10 @@
 import QtQuick
 import QtQuick.Window
+import Perspicio.UI
 
 // A área da imagem: ajustar à janela, zoom (no cursor), mover quando ampliada e girar.
-// Nada disso altera o arquivo: é só a forma de mostrar.
+// Nada disso altera o arquivo: é só a forma de mostrar. (Específico do Iris.)
+// Durações sem equivalente no Theme ficam aqui, mas zeram com as animações reduzidas do sistema.
 Item {
     id: root
 
@@ -45,6 +47,8 @@ Item {
     signal activity()                     // o mouse mexeu (para mostrar os controles escondidos)
 
     // ---------- Ações ----------
+    readonly property int durationRotate: Theme.reduceMotion ? 0 : 200
+    readonly property int durationImageFade: Theme.reduceMotion ? 0 : 120
     function animateNext() { animating = true; animTimer.restart() }
     property bool animating: false
     Timer { id: animTimer; interval: 220; onTriggered: root.animating = false }
@@ -113,10 +117,10 @@ Item {
         transformOrigin: Item.Center
         visible: !root.failed
 
-        Behavior on rotation { enabled: root.animating; NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
-        Behavior on scale    { enabled: root.animating; NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-        Behavior on x        { enabled: root.animating; NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-        Behavior on y        { enabled: root.animating; NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+        Behavior on rotation { enabled: root.animating; NumberAnimation { duration: root.durationRotate; easing.type: Easing.OutCubic } }
+        Behavior on scale    { enabled: root.animating; NumberAnimation { duration: Theme.durationNav; easing.type: Easing.OutCubic } }
+        Behavior on x        { enabled: root.animating; NumberAnimation { duration: Theme.durationNav; easing.type: Easing.OutCubic } }
+        Behavior on y        { enabled: root.animating; NumberAnimation { duration: Theme.durationNav; easing.type: Easing.OutCubic } }
 
         Loader {
             id: imageLoader
@@ -179,7 +183,7 @@ Item {
                                         : Qt.size(root.baseBox, root.baseBox)
                 smooth: root.currentZoom < 3
                 opacity: status === Image.Ready ? 1 : 0
-                Behavior on opacity { enabled: base.status === Image.Ready; NumberAnimation { duration: 120 } }
+                Behavior on opacity { enabled: base.status === Image.Ready; NumberAnimation { duration: root.durationImageFade } }
                 onStatusChanged: if (status === Image.Ready) root.prefetchNow()
             }
             Image {
@@ -208,7 +212,7 @@ Item {
             smooth: root.currentZoom < 3
             playing: true
             opacity: status === Image.Ready ? 1 : 0
-            Behavior on opacity { enabled: status === Image.Ready; NumberAnimation { duration: 120 } }
+            Behavior on opacity { enabled: status === Image.Ready; NumberAnimation { duration: root.durationImageFade } }
             onStatusChanged: if (status === Image.Ready) root.prefetchNow()
         }
     }

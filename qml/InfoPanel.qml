@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Perspicio.UI
 
 // Painel flutuante com as informações da imagem (tecla I). Aparece por cima da imagem, sem
-// tomar espaço fixo da janela.
-Rectangle {
+// tomar espaço fixo da janela. (Específico do Iris; a superfície é o GlassPanel do Perspicio UI.)
+GlassPanel {
     id: panel
 
     property bool shown: false
@@ -15,14 +16,11 @@ Rectangle {
     width: 300
     height: Math.min(implicitHeight, parent ? parent.height - 24 : implicitHeight)
     implicitHeight: body.implicitHeight + 28
-    radius: 20
-    color: Theme.menuBg
-    border.color: Theme.border
 
     visible: opacity > 0
     opacity: shown ? 1 : 0
-    transform: Translate { x: panel.shown ? 0 : 16; Behavior on x { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
-    Behavior on opacity { NumberAnimation { duration: 160 } }
+    transform: Translate { x: panel.shown ? 0 : 16; Behavior on x { NumberAnimation { duration: Theme.durationPanel; easing.type: Easing.OutCubic } } }
+    Behavior on opacity { NumberAnimation { duration: Theme.durationPanel } }
 
     // Não deixa clique ou roda do mouse "vazar" para a imagem embaixo
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onWheel: w => w.accepted = true }
@@ -40,10 +38,11 @@ Rectangle {
                 Layout.fillWidth: true
                 text: qsTr("Informações")
                 color: Theme.text
-                font.pixelSize: 17
+                font.pixelSize: Theme.fontTitle
                 font.weight: Font.DemiBold
             }
-            ToolbarButton { glyph: "×"; implicitWidth: 30; implicitHeight: 30; onClicked: panel.closeRequested() }
+            ToolbarButton { glyph: "×"; accessibleName: qsTr("Fechar informações")
+                            implicitWidth: 30; implicitHeight: 30; onClicked: panel.closeRequested() }
         }
 
         Flickable {
@@ -69,13 +68,13 @@ Rectangle {
                         Text {
                             text: modelData.label
                             color: Theme.subtext
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.fontCaption
                         }
                         TextEdit {
                             width: parent.width - 6
                             text: modelData.value
                             color: Theme.text
-                            font.pixelSize: 14
+                            font.pixelSize: Theme.fontBody
                             wrapMode: Text.WrapAnywhere
                             readOnly: true
                             selectByMouse: true
