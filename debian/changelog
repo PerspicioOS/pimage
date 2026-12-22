@@ -1,3 +1,10 @@
+pimage (0.1.3) unstable; urgency=medium
+
+  * Restore source and release traceability.
+  * Corrective release without functional changes.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Tue, 22 Dec 2026 14:00:56 -0300
+
 pimage (0.1.2) unstable; urgency=medium
 
   * O Iris agora se chama PImage: nome, executável, pacote, atalho, ícone e

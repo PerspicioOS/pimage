@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-12-22
+
+- Regularização da rastreabilidade entre código-fonte e pacote DEB.
+- Versão corretiva sem alterações funcionais planejadas.
+
 ## 0.1.2 — 2026-12-21
 
 O Iris agora se chama **PImage**. Só a identidade mudou; interface e funções são as mesmas.

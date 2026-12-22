@@ -1,4 +1,4 @@
-# PImage — visualizador de imagens do Perspicio OS  (v0.1.2)
+# PImage — visualizador de imagens do Perspicio OS  (v0.1.3)
 
 C++ / Qt 6 (QML). Requer Qt >= 6.7 (o Debian 13 traz 6.8).
 A aparência vem do **Perspicio UI** (`import Perspicio.UI`, pacote `qml6-module-perspicio-ui`):
@@ -17,7 +17,7 @@ Antes, o Perspicio UI precisa estar instalado (na pasta do `perspicio-ui`):
 Depois, na pasta do PImage:
 
     ./build-deb.sh
-    sudo apt install ../pimage_0.1.2_amd64.deb
+    sudo apt install ../pimage_0.1.3_amd64.deb
 
 O script instala o necessário para compilar, gera o pacote na pasta acima e
 corrige datas de arquivos (evita erro de relógio ao descompactar o zip).
@@ -30,7 +30,7 @@ Instalar o PImage **não** remove o Gwenview nem muda qual programa abre as imag
 O PImage é o antigo Iris, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `iris` sozinho. Feche o
 Iris antes, para que as últimas alterações dele entrem na cópia.
 
-    sudo apt install ../pimage_0.1.2_amd64.deb
+    sudo apt install ../pimage_0.1.3_amd64.deb
 
 O Iris não guardava configurações nem histórico; não há outros dados a migrar.
 
@@ -150,6 +150,6 @@ Componentes que vêm do Perspicio UI: `Theme`, `GlassWindow`, `TitleBar`, `Windo
 Repositório: https://github.com/PerspicioOS/pimage. Na pasta do projeto:
 
     git add -A
-    git commit -m "PImage 0.1.2: novo nome e novo ícone"
-    git tag v0.1.2
+    git commit -m "PImage 0.1.3: restore release traceability"
+    git tag v0.1.3
     git push && git push --tags
