@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import Perspicio.UI
 
 // Painel flutuante com as informações da imagem (tecla I). Aparece por cima da imagem, sem
-// tomar espaço fixo da janela. (Específico do Iris; a superfície é o GlassPanel do Perspicio UI.)
+// tomar espaço fixo da janela. (Específico do PImage; a superfície é o GlassPanel do Perspicio UI.)
 GlassPanel {
     id: panel
 

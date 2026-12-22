@@ -18,7 +18,7 @@ QString SystemIntegration::nameFilter() const
 
 QString SystemIntegration::version() const
 {
-    return QStringLiteral(IRIS_VERSION);
+    return QStringLiteral(PIMAGE_VERSION);
 }
 
 QUrl SystemIntegration::picturesUrl() const

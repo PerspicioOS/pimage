@@ -63,7 +63,7 @@ void ImageInfo::load()
         reader.setAutoTransform(true);
         QSize size = reader.size();
         if (!reader.canRead() || !size.isValid() || size.isEmpty()) {
-            m_error = tr("O arquivo pode estar corrompido ou em um formato que o Iris não abre.");
+            m_error = tr("O arquivo pode estar corrompido ou em um formato que o PImage não abre.");
         } else {
             if (reader.transformation() & QImageIOHandler::TransformationRotate90)
                 size.transpose();

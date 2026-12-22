@@ -1,3 +1,14 @@
+pimage (0.1.2) unstable; urgency=medium
+
+  * O Iris agora se chama PImage: nome, executável, pacote, atalho, ícone e
+    módulo QML. Interface, funções e licença (MIT) não mudaram.
+  * Ícone novo: uma paisagem em moldura arredondada, no estilo do Perspicio.
+  * O pacote substitui o iris sozinho (Conflicts/Replaces/Provides), sem
+    desinstalação manual. As associações de arquivos passam para o PImage.
+  * iris.desktop (oculto) e o comando iris continuam como ponte para o PImage.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Mon, 21 Dec 2026 11:00:00 -0300
+
 iris (0.1.1) unstable; urgency=medium
 
   * Migração para o Perspicio UI 0.1.0 (módulo QML "Perspicio.UI", pacote

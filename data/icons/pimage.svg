@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- PImage · ícone oficial (MIT, Copyright (c) 2026 Perspicio OS) -->
+  <!-- Mesma linguagem do Fine, do Vox, do PText e do PMedia: azul do Perspicio, sombra suave, borda
+       clara de vidro e brilho no canto. Uma fotografia de cantos arredondados: sol e montanhas. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C97E6"/>
+      <stop offset="1" stop-color="#2A78C4"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7AD0FF"/>
+      <stop offset="1" stop-color="#3DA6F7"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6EAFF"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B2A4A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <!-- fotografia (moldura arredondada) -->
+    <rect x="20" y="28" width="216" height="200" rx="48" fill="url(#sky)"/>
+  </g>
+  <!-- desenhado sem clipPath: o renderizador de SVG do Qt não aplica recortes -->
+  <g>
+    <!-- sol -->
+    <circle cx="96" cy="92" r="21" fill="#FFFFFF" fill-opacity="0.96"/>
+    <!-- montanha ao fundo -->
+    <path d="M75.4 228 L153 113 Q166 94 179 113 L233.83 194.26 A48 48 0 0 1 188 228 Z" fill="url(#far)"/>
+    <!-- montanha à frente -->
+    <path d="M24.76 200.83 L75 150 Q88 137 101 150 L178.1 228 H68 A48 48 0 0 1 24.76 200.83 Z" fill="url(#near)"/>
+  </g>
+  <!-- borda de vidro -->
+  <rect x="21" y="29" width="214" height="198" rx="47" fill="none"
+        stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2"/>
+  <!-- brilho -->
+  <ellipse cx="58" cy="57" rx="9" ry="5.5" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(-30 58 57)"/>
+</svg>

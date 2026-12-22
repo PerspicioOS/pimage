@@ -3,7 +3,7 @@ import QtQuick.Window
 import Perspicio.UI
 
 // A área da imagem: ajustar à janela, zoom (no cursor), mover quando ampliada e girar.
-// Nada disso altera o arquivo: é só a forma de mostrar. (Específico do Iris.)
+// Nada disso altera o arquivo: é só a forma de mostrar. (Específico do PImage.)
 // Durações sem equivalente no Theme ficam aqui, mas zeram com as animações reduzidas do sistema.
 Item {
     id: root

@@ -1,15 +1,15 @@
 [Desktop Entry]
 Type=Application
-Name=Iris
+Name=PImage
 GenericName=Image Viewer
 GenericName[pt_BR]=Visualizador de imagens
 Comment=Simple and light image viewer
 Comment[pt_BR]=Visualizador de imagens simples e leve do Perspicio OS
-Exec=iris %f
-Icon=iris
+Exec=pimage %f
+Icon=pimage
 Terminal=false
 StartupNotify=true
-StartupWMClass=iris
+StartupWMClass=pimage
 Categories=Graphics;Viewer;2DGraphics;RasterGraphics;
 MimeType=image/jpeg;image/png;image/webp;image/bmp;image/x-bmp;image/gif;image/tiff;image/svg+xml;image/svg+xml-compressed;
 Keywords=image;picture;photo;viewer;imagem;foto;fotografia;visualizador;

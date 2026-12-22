@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import Iris
+import PImage
 import Perspicio.UI
 
 // A janela (vidro, desfoque, cantos, bordas de redimensionar), a barra, os botões, os menus,
@@ -21,7 +21,7 @@ GlassWindow {
     height: 700
     minimumWidth: 520
     minimumHeight: 380
-    title: hasImage ? folder.currentName + " — Iris" : "Iris"
+    title: hasImage ? folder.currentName + " — PImage" : "PImage"
     // Tela cheia: fundo escuro sem borda (modo imersivo)
     frameColor: fullScreen ? Theme.immersiveBg : Theme.windowBg
     frameBorder: !fullScreen
@@ -72,10 +72,10 @@ GlassWindow {
     }
     function askDefault() {
         confirmDialog.danger = false
-        confirmDialog.openWith(qsTr("Usar o Iris para abrir imagens?"),
-            qsTr("JPEG, PNG, WebP, BMP, GIF, TIFF e SVG passarão a abrir no Iris. "
+        confirmDialog.openWith(qsTr("Usar o PImage para abrir imagens?"),
+            qsTr("JPEG, PNG, WebP, BMP, GIF, TIFF e SVG passarão a abrir no PImage. "
                  + "Você pode mudar isso depois nas Configurações do sistema."),
-            qsTr("Usar o Iris"))
+            qsTr("Usar o PImage"))
     }
 
     function showToast(message) { toast.show(message) }
@@ -134,7 +134,7 @@ GlassWindow {
         nameFilters: [sys.nameFilter, qsTr("Todos os arquivos (*)")]
         onAccepted: {
             if (!folder.open(selectedFile.toString()))
-                win.showToast(qsTr("Esse arquivo não é uma imagem que o Iris consiga abrir."))
+                win.showToast(qsTr("Esse arquivo não é uma imagem que o PImage consiga abrir."))
         }
     }
 
@@ -142,16 +142,16 @@ GlassWindow {
         id: confirmDialog
         danger: false            // só muda uma preferência: botão na cor de destaque
         onConfirmed: {
-            if (sys.setAsDefaultViewer()) win.showToast(qsTr("Pronto! As imagens agora abrem no Iris."))
+            if (sys.setAsDefaultViewer()) win.showToast(qsTr("Pronto! As imagens agora abrem no PImage."))
             else win.showToast(qsTr("Não foi possível mudar o aplicativo padrão."))
         }
     }
 
     AboutDialog {
         id: aboutDialog
-        appName: "Iris"
+        appName: "PImage"
         version: sys.version
-        iconSource: "qrc:/iris/icons/iris.svg"
+        iconSource: "qrc:/pimage/icons/pimage.svg"
         description: qsTr("Visualizador de imagens do Perspicio OS")
         details: qsTr("Software livre · Licença MIT\nSem anúncios, sem rastreamento, funciona sem internet.")
     }
@@ -173,11 +173,11 @@ GlassWindow {
         GlassMenuSeparator {}
         GlassMenuItem { text: qsTr("Definir como padrão"); visible: !win.isDefault
                        onTriggered: win.askDefault() }
-        GlassMenuItem { text: qsTr("Sobre o Iris"); onTriggered: aboutDialog.open() }
+        GlassMenuItem { text: qsTr("Sobre o PImage"); onTriggered: aboutDialog.open() }
     }
 
     // Porcentagem do zoom; clicar alterna entre "ajustar" e "tamanho original"
-    // (componente do Iris: mesmo formato do ToolbarButton, mais largo)
+    // (componente do PImage: mesmo formato do ToolbarButton, mais largo)
     component ZoomLabel: Rectangle {
         implicitWidth: 58
         implicitHeight: Theme.toolbarButtonSize
@@ -212,7 +212,7 @@ GlassWindow {
             Text {
                 Layout.fillWidth: true
                 Layout.minimumWidth: 60
-                text: win.hasImage ? folder.currentName : "Iris"
+                text: win.hasImage ? folder.currentName : "PImage"
                 color: Theme.text
                 font.pixelSize: Theme.fontTitle
                 font.weight: Font.DemiBold
@@ -279,13 +279,13 @@ GlassWindow {
                 visible: !win.hasImage || view.failed
                 error: win.hasImage && view.failed
                 onDark: win.fullScreen
-                iconSource: "qrc:/iris/icons/iris.svg"
+                iconSource: "qrc:/pimage/icons/pimage.svg"
                 title: error ? qsTr("Não foi possível abrir esta imagem") : qsTr("Nenhuma imagem aberta")
                 actionText: qsTr("Abrir imagem…")
                 message: error ? (info.tooLarge
                                     ? qsTr("A imagem é grande demais para abrir com segurança (%1 × %2 pixels).")
                                           .arg(info.width).arg(info.height)
-                                    : qsTr("O arquivo pode estar corrompido ou em um formato que o Iris não abre."))
+                                    : qsTr("O arquivo pode estar corrompido ou em um formato que o PImage não abre."))
                                : qsTr("Abra uma imagem ou arraste uma para cá.")
                 onActionTriggered: win.openDialog()
             }
@@ -402,7 +402,7 @@ GlassWindow {
                     if (d.hasUrls && folder.openUrls(d.urls)) {
                         d.acceptProposedAction()
                     } else {
-                        win.showToast(qsTr("Nada aqui que o Iris consiga abrir."))
+                        win.showToast(qsTr("Nada aqui que o PImage consiga abrir."))
                     }
                 }
             }

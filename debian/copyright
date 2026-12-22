@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Iris
-Source: https://github.com/PerspicioOS/iris
+Upstream-Name: PImage
+Source: https://github.com/PerspicioOS/pimage
 
 Files: *
 Copyright: 2026 Perspicio OS

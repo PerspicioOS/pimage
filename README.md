@@ -1,29 +1,42 @@
-# Iris — visualizador de imagens do Perspicio OS  (v0.1.1)
+# PImage — visualizador de imagens do Perspicio OS  (v0.1.2)
 
 C++ / Qt 6 (QML). Requer Qt >= 6.7 (o Debian 13 traz 6.8).
 A aparência vem do **Perspicio UI** (`import Perspicio.UI`, pacote `qml6-module-perspicio-ui`):
 tema, janela Liquid Glass com desfoque, barra de título, botões, menu, janelinhas, estado vazio
-e aviso. O Iris guarda só o que é de visualizador de imagens.
+e aviso. O PImage guarda só o que é de visualizador de imagens.
 
 Licença: **MIT** (arquivo `LICENSE`). Copyright (c) 2026 Perspicio OS. Use, altere, redistribua
 e venda à vontade, inclusive em projetos com outra licença; só mantenha o aviso de créditos.
-Repositório: https://github.com/PerspicioOS/iris
+Repositório: https://github.com/PerspicioOS/pimage
 
 ## Gerar o pacote .deb (Debian 13)
 Antes, o Perspicio UI precisa estar instalado (na pasta do `perspicio-ui`):
 
     ./build-deb.sh && sudo apt install ../qml6-module-perspicio-ui_0.1.0_amd64.deb
 
-Depois, na pasta do Iris:
+Depois, na pasta do PImage:
 
     ./build-deb.sh
-    sudo apt install ../iris_0.1.1_amd64.deb
+    sudo apt install ../pimage_0.1.2_amd64.deb
 
 O script instala o necessário para compilar, gera o pacote na pasta acima e
 corrige datas de arquivos (evita erro de relógio ao descompactar o zip).
-Instale sempre o arquivo com a versão no nome; `../iris_*.deb` pode pegar pacotes antigos.
+Instale sempre o arquivo com a versão no nome; `../pimage_*.deb` pode pegar pacotes antigos.
 
-Instalar o Iris **não** remove o Gwenview nem muda qual programa abre as imagens.
+Instalar o PImage **não** remove o Gwenview nem muda qual programa abre as imagens.
+
+## Vindo do Iris
+
+O PImage é o antigo Iris, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `iris` sozinho. Feche o
+Iris antes, para que as últimas alterações dele entrem na cópia.
+
+    sudo apt install ../pimage_0.1.2_amd64.deb
+
+O Iris não guardava configurações nem histórico; não há outros dados a migrar.
+
+As associações de arquivos (`mimeapps.list`) passam de `iris.desktop` para `pimage.desktop`. O pacote
+mantém um `iris.desktop` oculto e o comando `iris` como ponte: imagens, documentos e atalhos fixados
+que ainda usem o nome antigo abrem o PImage.
 
 ## Compilar sem empacotar (para testar)
     sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-declarative-dev \
@@ -34,7 +47,7 @@ Instalar o Iris **não** remove o Gwenview nem muda qual programa abre as imagen
     # + o pacote qml6-module-perspicio-ui instalado (veja acima)
     cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
     cmake --build build
-    ./build/iris                 # ou: ./build/iris foto.jpg   /   ./build/iris /pasta/de/fotos
+    ./build/pimage                 # ou: ./build/pimage foto.jpg   /   ./build/pimage /pasta/de/fotos
 
 ## Dependências
 Para compilar: cmake (>= 3.21), ninja-build, qt6-base-dev, qt6-declarative-dev,
@@ -44,35 +57,35 @@ Para rodar (o pacote já puxa tudo): `qml6-module-perspicio-ui` (>= 0.1.0 e < 0.
 QML do Qt Quick (controls, dialogs, layouts, window, templates, workerscript,
 labs-folderlistmodel), `qt6-image-formats-plugins` (WebP e TIFF), `qt6-svg-plugins` (SVG).
 Recomendado: `xdg-utils` (para "Definir como padrão").
-O desfoque do fundo é feito pelo Perspicio UI; o Iris não depende mais do KF6WindowSystem.
+O desfoque do fundo é feito pelo Perspicio UI; o PImage não depende mais do KF6WindowSystem.
 A Perspicio UI Gallery **não** é necessária.
 
-O Iris não depende do Fine, nem o Fine do Iris: os dois só compartilham o Perspicio UI.
-Nenhuma biblioteca extra para EXIF: a leitura é feita pelo próprio Iris.
+O PImage não depende do Fine, nem o Fine do PImage: os dois só compartilham o Perspicio UI.
+Nenhuma biblioteca extra para EXIF: a leitura é feita pelo próprio PImage.
 
-## Tornar o Iris o visualizador padrão
-Pelo próprio Iris: menu `⋯` → **Definir como padrão** (pergunta antes; vale só para o seu usuário).
+## Tornar o PImage o visualizador padrão
+Pelo próprio PImage: menu `⋯` → **Definir como padrão** (pergunta antes; vale só para o seu usuário).
 
 Pelo terminal (um usuário):
-    xdg-mime default iris.desktop image/jpeg image/png image/webp image/bmp image/x-bmp \
+    xdg-mime default pimage.desktop image/jpeg image/png image/webp image/bmp image/x-bmp \
         image/gif image/tiff image/svg+xml image/svg+xml-compressed
 
 Na ISO (todos os usuários novos), em /etc/skel/.config/mimeapps.list:
     [Default Applications]
-    image/jpeg=iris.desktop;
-    image/png=iris.desktop;
-    image/webp=iris.desktop;
-    image/bmp=iris.desktop;
-    image/gif=iris.desktop;
-    image/tiff=iris.desktop;
-    image/svg+xml=iris.desktop;
+    image/jpeg=pimage.desktop;
+    image/png=pimage.desktop;
+    image/webp=pimage.desktop;
+    image/bmp=pimage.desktop;
+    image/gif=pimage.desktop;
+    image/tiff=pimage.desktop;
+    image/svg+xml=pimage.desktop;
 
 ## Integração com o Fine
-- No Fine, o Iris aparece em "Abrir com" para todas as imagens (pelo `iris.desktop`).
-  Depois de "Definir como padrão", o clique duplo numa imagem no Fine abre o Iris.
-- No Iris, "Abrir pasta" (painel de informações ou menu `⋯`) abre a pasta no gerenciador de
+- No Fine, o PImage aparece em "Abrir com" para todas as imagens (pelo `pimage.desktop`).
+  Depois de "Definir como padrão", o clique duplo numa imagem no Fine abre o PImage.
+- No PImage, "Abrir pasta" (painel de informações ou menu `⋯`) abre a pasta no gerenciador de
   arquivos padrão. No Perspicio, com o Fine como padrão, é o Fine que abre.
-- Arrastar imagens do Fine para a janela do Iris abre a imagem.
+- Arrastar imagens do Fine para a janela do PImage abre a imagem.
 
 ## Funcionalidades (as mesmas desde a 0.1.0)
 **Abrir:** pelo gerenciador de arquivos, `Ctrl+O`, arrastar e soltar (arquivo ou pasta), linha de
@@ -118,24 +131,25 @@ Tab percorre os botões da barra (Espaço ou Enter aciona), recurso do Perspicio
     src/exif.*            leitura do EXIF (JPEG, PNG, WebP, TIFF), com conferência de limites
     src/formats.*         extensões e tipos MIME suportados
     src/system.*          abrir pasta, definir como padrão
+    src/legacymigration.* associações de arquivos do nome antigo (Iris)
     qml/Main.qml          janela (GlassWindow), barra (TitleBar), atalhos, tela cheia, slides,
                           arrastar e soltar, menu, avisos
     qml/ImageView.qml     área da imagem: ajustar, zoom, mover, girar, camadas de resolução
     qml/InfoPanel.qml     painel de informações (sobre um GlassPanel)
     qml/NavButton.qml     botões laterais anterior/próxima
-    data/                 iris.desktop e ícones (SVG + PNG 48/64/128/256)
+    data/                 pimage.desktop, ícones (SVG + PNG 48/64/128/256) e a ponte iris.desktop
     debian/               empacotamento
 
 Componentes que vêm do Perspicio UI: `Theme`, `GlassWindow`, `TitleBar`, `WindowControls`,
 `ResizeHandles`, `WindowBlur`, `ToolbarButton`, `PillButton`, `GlassMenu`, `GlassMenuItem`,
 `GlassMenuSeparator`, `ConfirmDialog`, `AboutDialog`, `EmptyState`, `Toast`, `GlassPanel`,
-`Separator`. Ficam no Iris (específicos do visualizador): `ImageView`, `InfoPanel`,
+`Separator`. Ficam no PImage (específicos do visualizador): `ImageView`, `InfoPanel`,
 `NavButton` e o indicador de zoom da barra.
 
 ## Publicar no GitHub
-O repositório já existe. Na pasta do projeto:
+Repositório: https://github.com/PerspicioOS/pimage. Na pasta do projeto:
 
     git add -A
-    git commit -m "Iris 0.1.1: Perspicio UI e licença MIT"
-    git tag v0.1.1
+    git commit -m "PImage 0.1.2: novo nome e novo ícone"
+    git tag v0.1.2
     git push && git push --tags

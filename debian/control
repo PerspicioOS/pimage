@@ -1,4 +1,4 @@
-Source: iris
+Source: pimage
 Section: graphics
 Priority: optional
 Maintainer: Perspicio OS <contato@perspicio.invalid>
@@ -12,11 +12,14 @@ Build-Depends: debhelper-compat (= 13),
                qml6-module-perspicio-ui (>= 0.1.0)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Homepage: https://github.com/PerspicioOS/iris
-Vcs-Git: https://github.com/PerspicioOS/iris.git
+Homepage: https://github.com/PerspicioOS/pimage
+Vcs-Git: https://github.com/PerspicioOS/pimage.git
 
-Package: iris
+Package: pimage
 Architecture: any
+Conflicts: iris (<< 0.1.2~)
+Replaces: iris (<< 0.1.2~)
+Provides: iris (= ${binary:Version})
 Depends: ${shlibs:Depends}, ${misc:Depends},
          qml6-module-qtquick,
          qml6-module-qtquick-controls,
@@ -31,7 +34,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          qt6-image-formats-plugins,
          qt6-svg-plugins
 Recommends: xdg-utils
-Description: Iris - visualizador de imagens simples e leve
+Description: PImage - visualizador de imagens simples e leve
  Visualizador de imagens do Perspicio OS, feito em C++ com Qt 6. Abre JPEG,
  PNG, WebP, BMP, GIF animado, TIFF e SVG, com zoom, rotação sem alterar o
  arquivo, tela cheia, apresentação de slides e informações da foto (EXIF).
@@ -39,3 +42,5 @@ Description: Iris - visualizador de imagens simples e leve
  e escuro automático. Funciona sem internet, sem anúncios e sem rastreamento.
  .
  A aparência vem do Perspicio UI (qml6-module-perspicio-ui).
+ .
+ Substitui o Iris (nome antigo deste aplicativo) e aproveita os dados dele.

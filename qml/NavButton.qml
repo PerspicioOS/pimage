@@ -1,7 +1,7 @@
 import QtQuick
 import Perspicio.UI
 
-// Botão redondo e discreto nas laterais da imagem (anterior / próxima). Específico do Iris.
+// Botão redondo e discreto nas laterais da imagem (anterior / próxima). Específico do PImage.
 Rectangle {
     id: btn
 
