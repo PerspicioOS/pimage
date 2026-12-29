@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Perspicio OS -->
+<component type="desktop-application">
+  <id>org.perspicioos.pimage</id>
+  <launchable type="desktop-id">pimage.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>PImage</name>
+  <summary>Simple and light image viewer for Perspicio OS</summary>
+  <summary xml:lang="pt-BR">Visualizador de imagens simples e leve do Perspicio OS</summary>
+  <developer id="org.perspicioos">
+    <name>Perspicio OS</name>
+  </developer>
+  <description>
+    <p>PImage opens your pictures quickly and stays out of the way. Zoom and rotation never change the file.</p>
+    <p xml:lang="pt-BR">O PImage abre suas imagens com rapidez e sem distrações. Zoom e rotação não alteram o arquivo.</p>
+    <ul>
+      <li>JPEG, PNG, WebP, BMP, animated GIF, TIFF and SVG</li>
+      <li xml:lang="pt-BR">JPEG, PNG, WebP, BMP, GIF animado, TIFF e SVG</li>
+      <li>Browse the whole folder with the arrow keys</li>
+      <li xml:lang="pt-BR">Navegação por toda a pasta com as setas do teclado</li>
+      <li>Zoom with the wheel or the touchpad, and rotation</li>
+      <li xml:lang="pt-BR">Zoom pela roda do mouse ou pelo touchpad, e rotação</li>
+      <li>Full screen and slide show</li>
+      <li xml:lang="pt-BR">Tela cheia e apresentação de slides</li>
+      <li>Information panel with size, dates and EXIF data</li>
+      <li xml:lang="pt-BR">Painel de informações com tamanho, datas e dados EXIF</li>
+    </ul>
+  </description>
+  <categories>
+    <category>Graphics</category>
+    <category>Viewer</category>
+  </categories>
+  <url type="homepage">https://github.com/PerspicioOS/pimage</url>
+  <url type="bugtracker">https://github.com/PerspicioOS/pimage/issues</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>pimage</binary>
+    <mediatype>image/jpeg</mediatype>
+    <mediatype>image/png</mediatype>
+    <mediatype>image/webp</mediatype>
+    <mediatype>image/bmp</mediatype>
+    <mediatype>image/gif</mediatype>
+    <mediatype>image/tiff</mediatype>
+    <mediatype>image/svg+xml</mediatype>
+  </provides>
+  <releases>
+    <release version="0.1.5" date="2026-12-29"/>
+    <release version="0.1.4" date="2026-12-23"/>
+    <release version="0.1.3" date="2026-12-22"/>
+    <release version="0.1.2" date="2026-12-21"/>
+  </releases>
+</component>

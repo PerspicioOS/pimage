@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(PImage VERSION 0.1.4 LANGUAGES CXX)
+project(PImage VERSION 0.1.5 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -49,6 +49,7 @@ target_compile_definitions(pimage PRIVATE PIMAGE_VERSION="${PROJECT_VERSION}")
 # ---------- Instalação ----------
 install(TARGETS pimage RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/pimage.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.perspicioos.pimage.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 # Ponte com o nome antigo (Iris): atalho oculto e comando
 install(FILES data/compat/iris.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/compat)
